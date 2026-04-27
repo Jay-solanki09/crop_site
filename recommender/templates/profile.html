@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Profile - Crop Recommender{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-lg border-0 rounded-4 mt-4">
+            <div class="card-header bg-success text-white text-center rounded-top-4 py-4">
+                <div class="mb-2">
+                    <i class="fa-solid fa-user-circle fa-4x text-light opacity-75"></i>
+                </div>
+                <h3 class="mb-0 fw-bold">{{ user.username }}'s Profile</h3>
+            </div>
+            
+            <div class="card-body p-4 p-md-5">
+
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    <h5 class="text-success fw-bold border-bottom pb-2 mb-4">Account Information</h5>
+                    
+                    <div class="mb-3">
+                        <label for="username" class="form-label fw-bold text-secondary">Username (readonly)</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light"><i class="fa-solid fa-at"></i></span>
+                            <input type="text" class="form-control bg-light" id="username" value="{{ user.username }}" readonly>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label text-success fw-bold">Email Address</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-success"><i class="fa-solid fa-envelope"></i></span>
+                            <input type="email" class="form-control" id="email" name="email" value="{{ user.email }}" required>
+                        </div>
+                    </div>
+
+                    <h5 class="text-success fw-bold border-bottom pb-2 mb-4 mt-5">Personal Details</h5>
+                    
+                    <div class="row g-3">
+                        <div class="col-md-6 mb-3">
+                            <label for="first_name" class="form-label text-success fw-bold">First Name</label>
+                            <input type="text" class="form-control" id="first_name" name="first_name" value="{{ user.first_name }}">
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="last_name" class="form-label text-success fw-bold">Last Name</label>
+                            <input type="text" class="form-control" id="last_name" name="last_name" value="{{ user.last_name }}">
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="phone" class="form-label text-success fw-bold">Phone Number</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-success"><i class="fa-solid fa-phone"></i></span>
+                            <input type="number" class="form-control" id="phone" name="phone" value="{{ user.userprofile.Phone|default_if_none:'' }}">
+                        </div>
+                        <div class="form-text">Optional but helpful for notifications.</div>
+                    </div>
+                    
+                    <div class="mt-4 text-center">
+                        <button type="submit" class="btn btn-success btn-lg rounded-pill shadow-sm px-5 fw-bold w-100">
+                            <i class="fa-solid fa-floppy-disk me-2"></i>Update Profile
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

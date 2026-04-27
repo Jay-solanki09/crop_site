@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Predict Crop - Crop Recommender{% endblock %}
+
+{% block content %}<div class="container py-4">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+
+            {% if success %}
+            <div class="card shadow-lg border-0 rounded-4 mb-4" id="result-card">
+                <div class="card-body p-5 text-center hero-gradient rounded-4">
+                    <h2 class="text-white mb-3"><i class="fa-solid fa-leaf me-2"></i>Recommended Crop</h2>
+                    <div class="display-3 fw-bold text-white mb-3 text-capitalize">{{ result }}</div>
+                    <p class="text-white-50 lead mb-4">Based on the soil and weather parameters you provided, this crop has the highest yield potential.</p>
+                    <a href="{% url 'predict' %}" class="btn btn-light btn-lg px-5 shadow-sm fw-bold rounded-pill text-success">Predict Another</a>
+                    <a href="{% url 'history' %}" class="btn btn-outline-light btn-lg px-5 shadow-sm fw-bold rounded-pill ms-2">View History</a>
+                </div>
+            </div>
+            {% else %}
+            
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-success text-white py-3 rounded-top-4 text-center">
+                    <h4 class="mb-0 fw-bold"><i class="fa-solid fa-flask me-2"></i>New Prediction</h4>
+                    <small class="text-light">Enter soil nutrients and weather conditions</small>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="row g-4">
+
+                            <!-- N -->
+                            <div class="col-md-6">
+                                <label for="N" class="form-label text-success fw-bold">Nitrogen (N)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light text-success"><i class="fa-solid fa-n"></i></span>
+                                    <input type="number" step="any" class="form-control" id="N" name="N" required placeholder="Ratio of Nitrogen">
+                                </div>
+                            </div>
+                            <!-- P -->
+                            <div class="col-md-6">
+                                <label for="P" class="form-label text-success fw-bold">Phosphorus (P)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light text-success"><i class="fa-solid fa-p"></i></span>
+                                    <input type="number" step="any" class="form-control" id="P" name="P" required placeholder="Ratio of Phosphorus">
+                                </div>
+                            </div>
+                            <!-- K -->
+                            <div class="col-md-6">
+                                <label for="K" class="form-label text-success fw-bold">Potassium (K)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light text-success"><i class="fa-solid fa-k"></i></span>
+                                    <input type="number" step="any" class="form-control" id="K" name="K" required placeholder="Ratio of Potassium">
+                                </div>
+                            </div>
+                            <!-- Temp -->
+                            <div class="col-md-6">
+                                <label for="temperature" class="form-label text-success fw-bold">Temperature (°C)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light text-success"><i class="fa-solid fa-temperature-half"></i></span>
+                                    <input type="number" step="any" class="form-control" id="temperature" name="temperature" required placeholder="Average Temperature">
+                                </div>
+                            </div>
+                            <!-- Humidity -->
+                            <div class="col-md-6">
+                                <label for="humidity" class="form-label text-success fw-bold">Humidity (%)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light text-success"><i class="fa-solid fa-droplet"></i></span>
+                                    <input type="number" step="any" class="form-control" id="humidity" name="humidity" required placeholder="Relative Humidity">
+                                </div>
+                            </div>
+                            <!-- pH -->
+                            <div class="col-md-6">
+                                <label for="ph" class="form-label text-success fw-bold">Soil pH</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light text-success"><i class="fa-solid fa-vial"></i></span>
+                                    <input type="number" step="any" class="form-control" id="ph" name="ph" required placeholder="e.g. 6.5">
+                                </div>
+                            </div>
+                            <!-- Rainfall -->
+                            <div class="col-md-12">
+                                <label for="rainfall" class="form-label text-success fw-bold">Rainfall (mm)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light text-success"><i class="fa-solid fa-cloud-rain"></i></span>
+                                    <input type="number" step="any" class="form-control" id="rainfall" name="rainfall" required placeholder="Average Rainfall in mm">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-5 text-center">
+                            <button type="submit" class="btn btn-success btn-lg px-5 py-3 fw-bold rounded-pill shadow-lg w-100">
+                                <i class="fa-solid fa-wand-magic-sparkles me-2"></i>Get Recommendation
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

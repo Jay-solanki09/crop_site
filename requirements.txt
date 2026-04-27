@@ -1,0 +1,21 @@
+
+# Crop Recommender & Disease Detection - Python Dependencies
+
+# Install all dependencies with:
+#   pip install -r requirements.txt
+
+# --- Core Web Framework ---
+Django==4.2.27
+
+# --- Admin Panel Theme ---
+django-jazzmin==3.0.4
+
+# --- Machine Learning (Crop Recommendation) ---
+scikit-learn==1.8.0
+numpy==2.4.4
+
+# --- Image Handling (Disease Detection Uploads) ---
+Pillow==10.0.1
+
+# --- HTTP Requests (Plant.id Disease API) ---
+requests==2.32.5

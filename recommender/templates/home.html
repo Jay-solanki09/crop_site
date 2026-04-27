@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+
+<title>{% block title %}Crop Recommender{% endblock %}</title>
+
+{% block content %}
+<section class="hero-gradient rounded-4 p-4 mb-5 text-">
+    <div class="row align-items-center">
+        <div class="col-lg-7">
+            <h1 class="display-5 fw-bold mb-2">Welcome to the Crop Recommender System</h1>
+            <p class="lead text-white-50 mb-3">Enter soil & weather parameters to get instant, ML-powered crop suggestions.Clean UI,secure accounts,and detailed history-all in one place.</p>
+            <div class="d-flex  flex-wrap gap-2">
+                 {% if user.is_authenticated and  user.is_staff %} 
+            <a href="/admin/" class="btn btn-light">
+                <i class="fa-solid fa-gauge"></i>Admin Dashboard
+            </a>
+
+            <a href="/admin/recommender/prediction/" class="btn btn-outline-light">
+                <i class="fa-solid fa-table"></i>View Predictions
+            </a>
+             {% elif user.is_authenticated and  not user.is_staff %} 
+
+            <a href="{% url 'predict' %}" class="btn btn-light">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>Prediction now
+            </a>
+
+            <a href="{% url 'history' %}" class="btn btn-outline-light">
+                <i class="fa-solid fa-clock-rotate-left"></i>My History
+            </a>
+                {% else %}
+            <a href="{% url 'login' %}" class="btn btn-outline-light">
+                <i class="fa-solid fa-right-to-bracket"></i>User Login
+            </a>
+
+            <a href="{% url 'signup' %}" class="btn btn-outline-light">
+                <i class="fa-solid fa-user-plus"></i>Create Account
+            </a>
+
+            <a href="/admin/" class="btn btn-outline-light">
+                <i class="fa-solid fa-lock"></i>Admin Login
+            </a>
+            {% endif %}
+            </div>
+            <div class="mt-3 small text-white-50" style="margin-left:-170px;">
+                <i class="fa-solid fa-shield-halved me-1"></i>Your data is safe with us. We prioritize your privacy and security.
+            </div>
+        </div>
+        <div class="col-lg-5 mt-4">
+            <img src="{% static 'img/img.png' %}" alt="Crop recommendation illustration" style="max-height: 350px;" class="img-fluid rounded-4 shadow-lg hero-image"/>
+
+        </div>
+    </div>
+    <div class="row gap-3 mt-4">
+        <div class="col-sm-6 col-lg-3">
+            <div class="stat-tile">
+                <div class="stat-title">Users</div>
+                <div class="stat-value">{{ user_count }}</div>
+
+
+            </div>
+
+        </div>
+         <div class="col-sm-6 col-lg-3">
+            <div class="stat-tile">
+                <div class="stat-title">Predictions</div>
+                <div class="stat-value">{{ prediction_count }}</div>
+
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

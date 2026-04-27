@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Sign Up - Crop Recommender{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-lg border-0 rounded-4 mt-5">
+            <div class="card-header bg-success text-white text-center rounded-top-4 py-3">
+                <h4 class="mb-0 fw-bold"><i class="fa-solid fa-user-plus me-2"></i>Create Account</h4>
+            </div>
+            <div class="card-body p-4">
+                
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="username" class="form-label text-success fw-bold">Username</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-success"><i class="fa-solid fa-user"></i></span>
+                            <input type="text" class="form-control" id="username" name="username" required>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="email" class="form-label text-success fw-bold">Email</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-success"><i class="fa-solid fa-envelope"></i></span>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="password" class="form-label text-success fw-bold">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-success"><i class="fa-solid fa-lock"></i></span>
+                            <input type="password" class="form-control" id="password" name="password" required>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="confirm_password" class="form-label text-success fw-bold">Confirm Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-success"><i class="fa-solid fa-lock"></i></span>
+                            <input type="password" class="form-control" id="confirm_password" name="confirm_password" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success w-100 fw-bold py-2 mb-3 shadow-sm rounded-3">Sign Up</button>
+                    
+                    <div class="text-center mt-3 text-muted">
+                        Already have an account? <a href="{% url 'login' %}" class="text-success text-decoration-none fw-bold">Login here</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Login - Crop Recommender{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-lg border-0 rounded-4 mt-5">
+            <div class="card-header bg-success text-white text-center rounded-top-4 py-3">
+                <h4 class="mb-0 fw-bold"><i class="fa-solid fa-right-to-bracket me-2"></i>User Login</h4>
+            </div>
+            <div class="card-body p-4">
+                
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="username" class="form-label text-success fw-bold">Username</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-success"><i class="fa-solid fa-user"></i></span>
+                            <input type="text" class="form-control" id="username" name="username" required>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="password" class="form-label text-success fw-bold">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-success"><i class="fa-solid fa-lock"></i></span>
+                            <input type="password" class="form-control" id="password" name="password" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success w-100 fw-bold py-2 mb-3 shadow-sm rounded-3">Login</button>
+                    
+                    <div class="text-center mt-3 text-muted">
+                        Don't have an account? <a href="{% url 'signup' %}" class="text-success text-decoration-none fw-bold">Sign up here</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

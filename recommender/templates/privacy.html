@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Privacy Policy - Crop Recommender{% endblock %}
+{% block content %}
+<div class="card shadow-sm border-0 mb-4 p-4">
+    <h2 class="fw-bold mb-4 text-success border-bottom pb-2"><i class="fas fa-user-shield me-2"></i>Privacy Policy</h2>
+    <p class="text-muted mb-4">Last updated: {% now "F j, Y" %}</p>
+    <p>At AgriTech Solutions, we take your privacy seriously. This policy outlines how we collect, use, and protect your personal information when you use our platform.</p>
+    
+    <div class="mt-4">
+        <h5 class="fw-bold text-success">Information We Collect</h5>
+        <p>We collect information that you provide when creating an account, such as your name, email address, and optionally your phone number. We also record the agricultural data you input for crop predictions, such as soil composition (N, P, K) and weather conditions, to maintain your personal prediction history.</p>
+        
+        <h5 class="fw-bold text-success mt-4">How We Use Your Information</h5>
+        <p>Your information is used to:</p>
+        <ul>
+            <li>Personalize your experience on our platform</li>
+            <li>Provide accurate and tailored crop recommendations</li>
+            <li>Maintain your prediction history for future reference</li>
+            <li>Improve our machine learning models and platform features</li>
+            <li>Communicate with you regarding your account, security updates, or our services</li>
+        </ul>
+        
+        <h5 class="fw-bold text-success mt-4">Data Security</h5>
+        <p>We implement appropriate technical and organizational measures to safeguard your personal data against unauthorized access, disclosure, alteration, or destruction. Your passwords are securely hashed, and we employ modern security practices. We do not sell your personal information to third parties.</p>
+
+        <h5 class="fw-bold text-success mt-4">Contacting Us</h5>
+        <p>If you have any questions regarding this privacy policy or your personal data, please contact us at Jay@agritech.com.</p>
+    </div>
+</div>
+{% endblock %}

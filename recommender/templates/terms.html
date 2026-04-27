@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Terms of Service - Crop Recommender{% endblock %}
+{% block content %}
+<div class="card shadow-sm border-0 mb-4 p-4">
+    <h2 class="fw-bold mb-4 text-success border-bottom pb-2"><i class="fas fa-file-contract me-2"></i>Terms of Service</h2>
+    <p class="text-muted mb-4">Last updated: {% now "F j, Y" %}</p>
+    <p>By accessing and using the AgriTech Solutions Crop Recommender platform, you agree to comply with and be bound by the following terms and conditions.</p>
+    
+    <div class="mt-4">
+        <h5 class="fw-bold text-success">1. Use of Service</h5>
+        <p>You agree to use our platform for lawful agricultural purposes. The recommendations provided are based on machine learning models and historical data, and while we strive for accuracy, we cannot guarantee specific crop yields or financial outcomes based on our predictions.</p>
+        
+        <h5 class="fw-bold text-success mt-4">2. User Accounts</h5>
+        <p>When you create an account, you must provide accurate and complete information. You are responsible for maintaining the confidentiality of your account credentials and for all activities under your account. Notify us immediately of any unauthorized use of your account.</p>
+        
+        <h5 class="fw-bold text-success mt-4">3. Limitation of Liability</h5>
+        <p>AgriTech Solutions shall not be liable for any indirect, incidental, special, or consequential damages resulting from the use or inability to use our services, including but not limited to crop failure, financial losses, or inaccurate predictions.</p>
+
+        <h5 class="fw-bold text-success mt-4">4. Intellectual Property</h5>
+        <p>All content on this website, including but not limited to text, graphics, logos, and software, is the property of AgriTech Solutions and protected by intellectual property laws.</p>
+    </div>
+</div>
+{% endblock %}

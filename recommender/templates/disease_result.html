@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Disease Detection Result{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-lg border-0 rounded-lg overflow-hidden">
+            <div class="card-header bg-success text-white text-center py-4">
+                <h3 class="mb-0 fw-bold"><i class="fas fa-microscope me-2"></i>Analysis Result</h3>
+            </div>
+            <div class="card-body p-5 text-center">
+                {% if prediction.image %}
+                <div class="mb-4">
+                    <img src="{{ prediction.image.url }}" alt="Uploaded Leaf" class="img-fluid rounded shadow-sm border" style="max-height: 300px; object-fit: cover;">
+                </div>
+                {% endif %}
+                
+                <h4 class="text-muted fw-bold mb-3">Detected Condition:</h4>
+                <div class="alert alert-success fs-3 fw-bold shadow-sm d-inline-block px-5 py-3 rounded-pill bg-success text-white">
+                    {{ prediction.predicted_disease }}
+                </div>
+                
+                {% if prediction.confidence_score %}
+                <p class="mt-3 fs-5">Confidence Score: <span class="fw-bold text-success">{{ prediction.confidence_score }}%</span></p>
+                {% endif %}
+
+                <hr class="my-4 text-muted">
+                <a href="{% url 'detect_disease' %}" class="btn btn-outline-success btn-lg fw-bold me-2 mt-2">
+                    <i class="fas fa-camera me-2"></i>Analyze Another
+                </a>
+                <a href="{% url 'history' %}" class="btn btn-secondary btn-lg fw-bold mt-2">
+                    <i class="fas fa-clock-rotate-left me-2"></i>View History
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

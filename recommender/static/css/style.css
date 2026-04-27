@@ -1,0 +1,66 @@
+/* =============================================
+   GLOBAL CURSOR FIX
+   Prevents the browser I-beam text cursor from
+   showing up on non-interactive elements.
+   ============================================= */
+*, *::before, *::after {
+    cursor: default;
+}
+
+/* Interactive elements should still show pointer */
+a, button, [role="button"],
+input, textarea, select, label,
+.btn, .nav-link, .navbar-toggler,
+[data-bs-toggle], [data-bs-target] {
+    cursor: pointer !important;
+}
+
+/* Text inputs keep the I-beam inside them */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="search"],
+textarea {
+    cursor: text !important;
+}
+
+/* Non-interactive text: no text selection cursor */
+h1, h2, h3, h4, h5, h6,
+p, span, li, td, th,
+.card-title, .card-text,
+.stat-title, .stat-value,
+.navbar-brand, footer {
+    cursor: default;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* =============================================
+   HERO SECTION
+   ============================================= */
+.hero-gradient {
+    background: linear-gradient(135deg, #2e7d32, #66bb6a);
+    color: white;
+    padding: 100px 0;
+    text-align: center;
+}
+
+/* =============================================
+   STAT TILES
+   ============================================= */
+.stat-tile {
+    background: rgba(255, 255, 255, .15);
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 1rem;
+    padding: .8rem 1rem;
+    color: #fff;
+}
+
+.stat-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.letter-spacing-lg { letter-spacing: 0.5rem; }

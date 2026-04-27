@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My History - Crop Recommender{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-success mb-3 mb-md-0"><i class="fa-solid fa-clock-rotate-left me-2"></i>Prediction History</h2>
+        <div>
+            <a href="{% url 'predict' %}" class="btn btn-success fw-bold shadow-sm me-2">
+                <i class="fa-solid fa-flask me-1"></i>New Crop Prediction
+            </a>
+            <a href="{% url 'detect_disease' %}" class="btn btn-outline-success fw-bold shadow-sm">
+                <i class="fa-solid fa-leaf me-1"></i>Detect Disease
+            </a>
+        </div>
+    </div>
+
+    <!-- Nav Tabs for toggling history -->
+    <ul class="nav nav-tabs mb-4" id="historyTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active fw-bold text-success border-success border-bottom-0" id="crop-tab" data-bs-toggle="tab" data-bs-target="#crop" type="button" role="tab" aria-controls="crop" aria-selected="true">Crop Predictions</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link fw-bold text-success" id="disease-tab" data-bs-toggle="tab" data-bs-target="#disease" type="button" role="tab" aria-controls="disease" aria-selected="false">Disease Detections</button>
+        </li>
+    </ul>
+
+    <div class="tab-content" id="historyTabsContent">
+        <!-- Crop Predictions Tab -->
+        <div class="tab-pane fade show active" id="crop" role="tabpanel" aria-labelledby="crop-tab">
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped mb-0 align-middle">
+                        <thead class="bg-success text-white">
+                            <tr>
+                                <th class="py-3 px-4">Date</th>
+                                <th class="py-3 text-center">N</th>
+                                <th class="py-3 text-center">P</th>
+                                <th class="py-3 text-center">K</th>
+                                <th class="py-3 text-center">Temp(°C)</th>
+                                <th class="py-3 text-center">Humidity(%)</th>
+                                <th class="py-3 text-center">pH</th>
+                                <th class="py-3 text-center">Rainfall(mm)</th>
+                                <th class="py-3 px-4 text-center">Result</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for pred in predictions %}
+                            <tr>
+                                <td class="py-3 px-4 text-muted small">{{ pred.created_at|date:"M d, Y H:i" }}</td>
+                                <td class="py-3 text-center font-monospace">{{ pred.N|floatformat:1 }}</td>
+                                <td class="py-3 text-center font-monospace">{{ pred.P|floatformat:1 }}</td>
+                                <td class="py-3 text-center font-monospace">{{ pred.K|floatformat:1 }}</td>
+                                <td class="py-3 text-center font-monospace">{{ pred.temperature|floatformat:1 }}</td>
+                                <td class="py-3 text-center font-monospace">{{ pred.humidity|floatformat:1 }}</td>
+                                <td class="py-3 text-center font-monospace">{{ pred.ph|floatformat:1 }}</td>
+                                <td class="py-3 text-center font-monospace">{{ pred.rainfall|floatformat:1 }}</td>
+                                <td class="py-3 px-4 text-center">
+                                    <span class="badge bg-success rounded-pill px-3 py-2 text-capitalize shadow-sm">
+                                        {{ pred.predicted_label }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="9" class="text-center py-5 text-muted">
+                                    <div class="mb-3"><i class="fa-solid fa-folder-open fa-3x text-light"></i></div>
+                                    <h5>No crop predictions yet.</h5>
+                                    <a href="{% url 'predict' %}" class="btn btn-outline-success mt-2 rounded-pill shadow-sm">Go to Prediction</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Disease Detections Tab -->
+        <div class="tab-pane fade" id="disease" role="tabpanel" aria-labelledby="disease-tab">
+            <div class="row">
+                {% for disease in disease_predictions %}
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card shadow-sm border-0 h-100 overflow-hidden rounded-4">
+                        {% if disease.image %}
+                        <img src="{{ disease.image.url }}" class="card-img-top" alt="Leaf Image" style="height: 250px; object-fit: cover;">
+                        {% else %}
+                        <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 250px;">
+                            <i class="fa-solid fa-image fa-3x text-muted"></i>
+                        </div>
+                        {% endif %}
+                        <div class="card-body bg-light">
+                            <h5 class="card-title text-success fw-bold">{{ disease.predicted_disease }}</h5>
+                            {% if disease.confidence_score %}
+                            <p class="card-text text-muted mb-1"><small>Confidence: <span class="fw-bold">{{ disease.confidence_score }}%</span></small></p>
+                            {% endif %}
+                            <p class="card-text text-muted"><small>Detected on: {{ disease.created_at|date:"M d, Y" }}</small></p>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12 text-center py-5 text-muted">
+                    <div class="mb-3"><i class="fa-solid fa-folder-open fa-3x text-light"></i></div>
+                    <h5>No disease detections yet.</h5>
+                    <a href="{% url 'detect_disease' %}" class="btn btn-outline-success mt-2 rounded-pill shadow-sm">Go to Disease Detection</a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
